@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""
+PDF文档翻译工具 - 全局可用版本
+可从任何目录调用
+"""
+
+import pdfplumber
+import sys
+import argparse
+from pathlib import Path
+
+def extract_text_from_pdf(pdf_path: str, output_file: str = None) -> str:
+    """
+    从PDF提取文本
+
+    Args:
+        pdf_path: PDF文件路径
+        output_file: 输出文件路径(可选)
+
+    Returns:
+        提取的文本
+    """
+    text = []
+    try:
+        with pdfplumber.open(pdf_path) as pdf:
+            for page_num, page in enumerate(pdf.pages, 1):
+                page_text = page.extract_text()
+                if page_text:
+                    text.append(f"\n--- Page {page_num} ---\n")
+                    text.append(page_text)
+
+        result = "\n".join(text)
+
+        if output_file:
+            with open(output_file, 'w', encoding='utf-8') as f:
+                f.write(result)
+            print(f"✓ 已保存到: {output_file}")
+
+        return result
+
+    except Exception as e:
+        print(f"❌ 提取失败: {e}", file=sys.stderr)
+        sys.exit(1)
+
+def main():
+    parser = argparse.ArgumentParser(
+        description='PDF文档文本提取工具',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+使用示例:
+  pdf-translate file.pdf                    # 提取到 file.txt
+  pdf-translate file.pdf -o output.txt       # 指定输出文件
+  pdf-translate *.pdf                        # 批量提取
+  pdf-translate dir/*.pdf                    # 从其他目录
+        """
+    )
+
+    parser.add_argument('pdf_files', nargs='+', help='PDF文件路径')
+    parser.add_argument('-o', '--output', help='输出文件路径')
+    parser.add_argument('-v', '--verbose', action='store_true', help='显示详细信息')
+
+    args = parser.parse_args()
+
+    for pdf_file in args.pdf_files:
+        pdf_path = Path(pdf_file)
+
+        if not pdf_path.exists():
+            print(f"❌ 文件不存在: {pdf_path}", file=sys.stderr)
+            continue
+
+        if not pdf_path.suffix.lower() == '.pdf':
+            print(f"⚠️  跳过非PDF文件: {pdf_path}")
+            continue
+
+        print(f"\n{'='*60}")
+        print(f"处理: {pdf_path}")
+        print(f"{'='*60}")
+
+        # 默认输出文件名
+        output_file = args.output if args.output else str(pdf_path.stem + ".txt")
+
+        # 提取文本
+        text = extract_text_from_pdf(str(pdf_path), output_file)
+
+        # 显示统计
+        print(f"✓ 字符数: {len(text):,}")
+
+        if args.verbose:
+            print(f"\n前500字符预览:\n{text[:500]}")
+
+    print(f"\n✅ 处理完成!")
+
+if __name__ == "__main__":
+    main()

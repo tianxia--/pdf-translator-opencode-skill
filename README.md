@@ -33,7 +33,7 @@ This skill helps you process PDF documents by:
 
 1. Clone this repository:
 ```bash
-git clone https://github.com/[your-username]/pdf-translator-opencode-skill.git
+git clone https://github.com/tianxia--/pdf-translator-opencode-skill.git
 ```
 
 2. Copy the skill to your OpenCode skills directory:
@@ -46,7 +46,7 @@ cp -r pdf-translator-opencode-skill ~/.config/opencode/skills/pdf-translator
 ### Method 2: Quick Installation (One-liner)
 
 ```bash
-git clone https://github.com/[your-username]/pdf-translator-opencode-skill.git ~/.config/opencode/skills/pdf-translator
+git clone https://github.com/tianxia--/pdf-translator-opencode-skill.git ~/.config/opencode/skills/pdf-translator
 ```
 
 ## Usage
@@ -79,6 +79,20 @@ Translate this technical PDF, use summary translation
 ```
 Batch translate these PDFs in the Downloads folder
 ```
+
+## Included Tools
+
+This skill includes the following helper scripts:
+
+- **`extract_pdf.py`** - Extract text content from PDF files
+- **`analyze_documents.py`** - Analyze document structure and identify key sections
+- **`document_translator.py`** - Generate structured Chinese summaries
+- **`install.sh`** - Quick installation script for dependencies
+- **`install_package.sh`** - Install required Python packages
+- **`pdf-translate`** - Command-line interface for translation
+- **`quick_start.sh`** - Quick start guide for new users
+
+All scripts are automatically used by the skill when processing PDFs.
 
 ## Requirements
 
